@@ -1,1 +1,58 @@
+name: build
 
+on:
+  push:
+  pull_request:
+
+jobs:
+  # Builds everything (game + tests) with the OpenGL backend and runs the headless test-suite.
+  build:
+    name: ${{ matrix.os }} / OpenGL
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install X11 development packages (GLFW)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libx11-dev libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev libgl1-mesa-dev
+
+      - name: Configure
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build
+        run: cmake --build build --config Release --parallel
+
+      - name: Test
+        run: ctest --test-dir build -C Release --output-on-failure
+
+  # The Direct3D 11 backend (HLSL) only exists on Windows.
+  d3d11:
+    name: windows-latest / Direct3D 11
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: cmake -S . -B build-d3d11 -DFRUTI_RENDERER=D3D11
+      - name: Build
+        run: cmake --build build-d3d11 --config Release --parallel
+
+  # Python and C# tooling.
+  tools:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Repository consistency checks
+        run: python3 tools/check_project.py
+      - name: Icon generator
+        run: python3 tools/make_icon.py --out "$RUNNER_TEMP/icon.png" --size 64
+      - name: Launcher builds
+        run: dotnet build tools/csharp/FrutiLauncher -c Release
