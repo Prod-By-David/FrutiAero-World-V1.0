@@ -1,0 +1,6 @@
+* text=auto
+*.glsl text eol=lf
+*.hlsl text eol=lf
+*.hlsli text eol=lf
+*.lua text eol=lf
+*.png binary

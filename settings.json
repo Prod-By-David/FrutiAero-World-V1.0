@@ -1,0 +1,11 @@
+{
+  "width": 1280,
+  "height": 720,
+  "fullscreen": false,
+  "vsync": true,
+  "music": true,
+  "quality": 1,
+  "seed": 0,
+  "volume": 0.7,
+  "mouseSensitivity": 1.0
+}
