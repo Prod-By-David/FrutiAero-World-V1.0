@@ -1,0 +1,8 @@
+FrutiAero World HD: procedural Frutiger Aero world (C/C++17/Lua/GLSL/HLSL/CMake/Python/C#)
+
+- C++17 engine: terrain, world generation, first-person controller, synthesiser, HUD, game loop
+- C core: simplex noise and OpenGL loader
+- Lua 5.4 gameplay scripting (hot reload) in a sandbox
+- OpenGL 3.3 (GLSL) and Direct3D 11 (HLSL) renderers with bloom post-processing
+- CMake build with FetchContent (GLFW, Lua, miniaudio), headless test-suite, GitHub Actions CI
+- Python tools (icon generator, repo checks) and a C# launcher
